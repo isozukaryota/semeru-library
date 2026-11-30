@@ -182,9 +182,9 @@ const CATS=[
  {id:'follow',name:'顧問先<wbr>フォロー',pain:'既存の顧問先で単価を上げたい・契約を守りたい'},
  {id:'kangae',name:'考え方・AI活用',pain:'AI時代の立ち位置に迷う・新しいことが続かない',side:true}
 ];
-/* ===== アクセス計測（GitHub Pages版でのみ動作）：GA4の測定IDを入れる ===== */
+/* ===== アクセス計測（GitHub Pages版・library.semeru-shigyo.jp でのみ動作）：GA4の測定IDを入れる ===== */
 const GA_ID='G-WL5V0N6QZ6';
-const GA_ON=!!GA_ID&&/github\.io$/.test(location.hostname);
+const GA_ON=!!GA_ID&&/(github\.io|semeru-shigyo\.jp)$/.test(location.hostname);
 if(GA_ON){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{send_page_view:false});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g)}
 const track=(name,params)=>{if(GA_ON)try{gtag('event',name,params||{})}catch(e){}};
 /* ===== トップの「現在公開中のセミナー」ボタン：差し替えるときはここだけ変える ===== */
