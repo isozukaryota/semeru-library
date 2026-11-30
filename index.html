@@ -140,6 +140,12 @@ mark{background:#ffe08a;color:inherit;padding:0 1px}
 .logo{word-break:keep-all}
 @media(max-width:600px){.logo{font-size:16px}}
 .sem-btn{margin-bottom:12px}
+.promos{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+.promos .sem-btn{margin:0}
+.ebook-btn{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.ebook-btn .sem-l{background:var(--ink);color:var(--bg)}
+.ebook-btn:hover,.ebook-btn:focus-visible{background:var(--ink);color:var(--bg)}
+.ebook-btn:hover .sem-l{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -176,6 +182,8 @@ if(GA_ON){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer
 const track=(name,params)=>{if(GA_ON)try{gtag('event',name,params||{})}catch(e){}};
 /* ===== トップの「現在公開中のセミナー」ボタン：差し替えるときはここだけ変える ===== */
 const SEMINAR={label:'現在公開中のセミナー',title:'介護・福祉業界で月7.5万の顧問を取る方法',url:'https://creative.semeru-shigyo.jp/p/kaigo3-seminar'};
+/* ===== トップの「無料電子書籍」ボタン：差し替えるときはここだけ変える ===== */
+const EBOOK={label:'無料電子書籍',title:'1,000社集客して分かった 士業のための新規顧客獲得法',url:'https://creative.semeru-shigyo.jp/p/sNeVQMeSUSu1'};
 const TYPE={case:'事例を見たい',how:'やり方を知りたい',check:'チェックリストが欲しい'};
 
 /* ===== 記事データ：新しい記事はここに足す ===== */
@@ -2342,7 +2350,7 @@ function home(){
   <h1 class="hero"><span class="hero-a">攻める！士業</span><span class="hero-b">実践ノウハウ<wbr>ライブラリー</span></h1>
   <h2 class="hero-q">今、どこで困っていますか？</h2>
   <p class="lead">顧客獲得から契約後のフォローまでを6つの駅に分けました。いま止まっている駅を選ぶと、その悩みに効くノウハウだけが並びます。</p>
-  ${SEMINAR&&SEMINAR.url?`<a class="sem-btn" href="${SEMINAR.url}" target="_blank" rel="noopener"><span class="sem-l">${SEMINAR.label}</span><span class="sem-t">${SEMINAR.title}</span><span class="sem-a" aria-hidden="true">→</span></a>`:''}
+  <div class="promos">${SEMINAR&&SEMINAR.url?`<a class="sem-btn" href="${SEMINAR.url}" target="_blank" rel="noopener"><span class="sem-l">${SEMINAR.label}</span><span class="sem-t">${SEMINAR.title}</span><span class="sem-a" aria-hidden="true">→</span></a>`:''}${EBOOK&&EBOOK.url?`<a class="sem-btn ebook-btn" href="${EBOOK.url}" target="_blank" rel="noopener"><span class="sem-l">${EBOOK.label}</span><span class="sem-t">${EBOOK.title}</span><span class="sem-a" aria-hidden="true">→</span></a>`:''}</div>
   <nav class="route" aria-label="カテゴリー">
    ${CATS.filter(c=>!c.side).map(c=>`<a class="stn ${count(c.id)?'has':''}" href="#c-${c.id}"><span class="dot">${count(c.id)}</span><span class="txt"><b>${c.name}</b><small>${c.pain}</small><em>${count(c.id)?`記事 ${count(c.id)}本`:'準備中'}</em></span></a>`).join('')}
   </nav>
@@ -2466,7 +2474,7 @@ const route=()=>{
  track('page_view',{page_title:(h1?h1.textContent:'トップ')+'｜攻める！士業 実践ノウハウライブラリー',page_location:location.href,page_path:location.pathname+(h?'#'+h:'')});
  if(h.startsWith('q-'))track('search',{search_term:decodeURIComponent(h.slice(2))});
 };
-document.addEventListener('click',e=>{const b=e.target.closest('.sem-btn');if(b)track('click_seminar',{link_url:b.href})});
+document.addEventListener('click',e=>{const b=e.target.closest('.sem-btn');if(b)track(b.classList.contains('ebook-btn')?'click_ebook':'click_seminar',{link_url:b.href})});
 document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value.trim();location.hash=q?'q-'+encodeURIComponent(q):'top'});
 (()=>{const dl=document.createElement('datalist');dl.id='qsug';const cnt={};ARTS.forEach(a=>(a.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
  dl.innerHTML=[...TOPICS.map(([n])=>n),...Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])].filter((v,i,ar)=>ar.indexOf(v)===i).map(v=>`<option value="${v}">`).join('');
