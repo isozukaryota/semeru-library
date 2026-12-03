@@ -186,6 +186,7 @@ const CATS=[
 const GA_ID='G-GSL3YXM9K7';
 const GA_ON=!!GA_ID&&/(github\.io|semeru-shigyo\.jp)$/.test(location.hostname);
 if(GA_ON){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{send_page_view:false});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g)}
+const vpath=h=>{if(!h||h==='top')return '/';const m=h.match(/^([act]|q)-(.*)$/);if(m){let v=m[2];try{v=decodeURIComponent(v)}catch(e){}return '/'+({a:'article',c:'station',t:'topic',q:'search'})[m[1]]+'/'+v}const j=h.match(/^([a-z0-9-]+?)-(case|how|check)$/);if(j)return '/article/'+j[1]+'/'+j[2];return '/'+h};
 const track=(name,params)=>{if(GA_ON)try{gtag('event',name,params||{})}catch(e){}};
 /* ===== トップの「現在公開中のセミナー」ボタン：差し替えるときはここだけ変える ===== */
 const SEMINAR={label:'現在公開中のセミナー',title:'介護・福祉業界で月7.5万の顧問を取る方法',url:'https://creative.semeru-shigyo.jp/p/kaigo3-seminar'};
@@ -2479,7 +2480,7 @@ function article(a){
 const route=()=>{
  const h=location.hash.slice(1);
  const m=h.match(/^([a-z0-9-]+?)-(case|how|check)$/);
- if(m&&ARTS.some(x=>x.id===m[1])){let el=document.getElementById(h);if(!el){const a2=ARTS.find(x=>x.id===m[1]);article(a2);el=document.getElementById(h)}if(el)el.scrollIntoView();const t1=document.querySelector('#view h1');track('page_view',{page_title:(t1?t1.textContent:'')+'｜攻める！士業 実践ノウハウライブラリー',page_location:location.href,page_path:location.pathname+'#'+h});return}
+ if(m&&ARTS.some(x=>x.id===m[1])){let el=document.getElementById(h);if(!el){const a2=ARTS.find(x=>x.id===m[1]);article(a2);el=document.getElementById(h)}if(el)el.scrollIntoView();const t1=document.querySelector('#view h1');track('page_view',{page_title:(t1?t1.textContent:'')+'｜攻める！士業 実践ノウハウライブラリー',page_location:location.origin+vpath(h)});return}
  const a=h.startsWith('a-')&&ARTS.find(x=>x.live&&x.id===h.slice(2));
  if(a)article(a);
  else if(h.startsWith('c-'))cat(h.slice(2));
@@ -2488,7 +2489,7 @@ const route=()=>{
  else home();
  window.scrollTo(0,0);
  const h1=document.querySelector('#view h1');
- track('page_view',{page_title:(h1?h1.textContent:'トップ')+'｜攻める！士業 実践ノウハウライブラリー',page_location:location.href,page_path:location.pathname+(h?'#'+h:'')});
+ track('page_view',{page_title:(h1?h1.textContent:'トップ')+'｜攻める！士業 実践ノウハウライブラリー',page_location:location.origin+vpath(h),page_referrer:document.referrer});
  if(h.startsWith('q-'))track('search',{search_term:decodeURIComponent(h.slice(2))});
 };
 document.addEventListener('click',e=>{const b=e.target.closest('.sem-btn');if(b)track(b.classList.contains('ebook-btn')?'click_ebook':'click_seminar',{link_url:b.href})});
