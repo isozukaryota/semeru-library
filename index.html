@@ -189,7 +189,7 @@ if(GA_ON){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer
 const vpath=h=>{if(!h||h==='top')return '/';const m=h.match(/^([act]|q)-(.*)$/);if(m){let v=m[2];try{v=decodeURIComponent(v)}catch(e){}return '/'+({a:'article',c:'station',t:'topic',q:'search'})[m[1]]+'/'+v}const j=h.match(/^([a-z0-9-]+?)-(case|how|check)$/);if(j)return '/article/'+j[1]+'/'+j[2];return '/'+h};
 const track=(name,params)=>{if(GA_ON)try{gtag('event',name,params||{})}catch(e){}};
 /* ===== トップの「現在公開中のセミナー」ボタン：差し替えるときはここだけ変える ===== */
-const SEMINAR={label:'現在公開中のセミナー',title:'介護・福祉業界で月7.5万の顧問を取る方法',url:'https://creative.semeru-shigyo.jp/p/kaigo3-seminar'};
+const SEMINAR={label:'現在公開中のセミナー',title:'行政書士のための 顧問契約で継続報酬を得る方法',url:'https://creative.semeru-shigyo.jp/p/grb-seminar?ftid=jtvS4LQBMHxh'};
 /* ===== トップの「無料電子書籍」ボタン：差し替えるときはここだけ変える ===== */
 const EBOOK={label:'無料電子書籍',title:'1,000社集客して分かった 士業のための新規顧客獲得法',url:'https://creative.semeru-shigyo.jp/p/sNeVQMeSUSu1'};
 const TYPE={case:'事例を見たい',how:'やり方を知りたい',check:'チェックリストが欲しい'};
