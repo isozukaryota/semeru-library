@@ -153,6 +153,22 @@ mark{background:#ffe08a;color:inherit;padding:0 1px}
 .mini li{margin:2px 0}
 .mini.chk{list-style:none;padding-left:0}
 .mini.chk li::before{content:"□ ";color:var(--red);font-weight:700}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 6px;font-size:14px;font-weight:700}
+.foot-links a{color:var(--ink)}
+.foot-links a:hover{color:var(--red)}
+.copy{font-size:13px;margin-top:10px}
+.wrap.narrow{max-width:860px}
+.ab-h{font-size:clamp(20px,2.4vw,26px);margin:30px 0 12px;padding-left:12px;border-left:6px solid var(--red)}
+.ab-t{width:100%;border-collapse:collapse;font-size:15px}
+.ab-t th,.ab-t td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.ab-t th{width:7.5em;white-space:nowrap;color:var(--mute);font-weight:700}
+.ab-t td{overflow-wrap:anywhere}
+.ab-l{padding-left:1.2em;line-height:1.8}
+.ab-l li{margin:6px 0}
+.ab-p h3{font-size:17px;margin:26px 0 6px}
+.ab-p p{margin:6px 0;line-height:1.85}
+.ab-date{margin-top:26px!important;color:var(--mute);font-size:14px}
+@media(max-width:600px){.ab-t th{width:5.5em;padding:10px 6px}.ab-t td{padding:10px 6px}}
 </style>
 </head>
 <body>
@@ -168,6 +184,12 @@ mark{background:#ffe08a;color:inherit;padding:0 1px}
     <p>攻める！士業メルマガの過去配信から、実践ノウハウを悩み別にまとめたライブラリーです。各記事の下に、元になったメルマガの件名と配信日を載せています。</p>
     <p>「実績」はメルマガで報告された結果です。「応用案」は、そこから考えた次の一手で、まだ試していない提案です。</p>
     <p id="stat"></p>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="#about">運営会社・サイトポリシー</a>
+      <a href="https://www.semeru-sr.com/" target="_blank" rel="noopener">攻める！士業 サポートブログ</a>
+      <a href="https://www.creative-think.co.jp/" target="_blank" rel="noopener">株式会社クリエイティブシンク</a>
+    </nav>
+    <p class="copy">© 株式会社クリエイティブシンク</p>
   </div>
 </footer>
 <script>
@@ -2610,6 +2632,50 @@ function article(a){
  });
 }
 
+
+/* ===== 運営会社・サイトポリシー（#about） ===== */
+const COMPANY={name:'株式会社クリエイティブシンク',rep:'代表取締役 國守 博',addr:'〒102-0073 東京都千代田区九段北1-3-11 九段久保山ビル3階',tel:'03-4400-7360（平日10:00〜18:00）',est:'2013年7月',biz:'士業向けの集客・マーケティング支援 ほか',url:'https://www.creative-think.co.jp/',privacy:'https://www.creative-think.co.jp/privacy/',contact:'https://www.creative-think.co.jp/contact/'};
+const POLICY_DATE='2026年12月18日';
+function about(){
+ HL=[];
+ const row=(k,v)=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
+ V.innerHTML=`<section class="band"><div class="wrap narrow">
+  <div class="crumb"><a href="#top">トップ</a> ／ 運営会社・サイトポリシー</div>
+  <h1>運営会社・サイトポリシー</h1>
+  <h2 class="ab-h">運営会社</h2>
+  <table class="ab-t">${row('会社名',COMPANY.name)}${row('代表者',COMPANY.rep)}${row('所在地',COMPANY.addr)}${row('電話',COMPANY.tel)}${row('設立',COMPANY.est)}${row('事業内容',COMPANY.biz)}${row('Webサイト',`<a href="${COMPANY.url}" target="_blank" rel="noopener">${COMPANY.url}</a>`)}</table>
+  <h2 class="ab-h">関連サイト</h2>
+  <ul class="ab-l">
+   <li><a href="https://www.semeru-sr.com/" target="_blank" rel="noopener">攻める！士業 サポートブログ</a>：士業の新規顧客獲得（集客・営業・マーケティング）の方法を解説するブログです。</li>
+   <li><a href="${COMPANY.url}" target="_blank" rel="noopener">株式会社クリエイティブシンク</a>：運営会社の公式サイトです。</li>
+  </ul>
+ </div></section>
+ <section class="band grey"><div class="wrap narrow ab-p">
+  <h2 class="ab-h">サイトポリシー</h2>
+  <h3>1. このサイトについて</h3>
+  <p>「攻める！士業 実践ノウハウライブラリー」（以下「本サイト」）は、${COMPANY.name}（以下「当社」）が運営しています。攻める！士業メルマガの過去配信から、士業の方の実践に役立つノウハウを悩み別に編集して掲載しています。</p>
+  <h3>2. 掲載内容について</h3>
+  <p>記事は、メルマガの内容を要約・再構成したものです。各記事の下に、元になったメルマガの件名と配信日を記載しています。</p>
+  <p>「事例」は、メルマガで報告された個別の結果です。同じ成果が出ることを保証するものではありません。「応用案」は、事例から考えた提案で、効果を確かめたものではありません。</p>
+  <p>法令・制度・料金などの情報は、元のメルマガの配信時点のものです。実際の判断や手続きにあたっては、最新の情報をご確認ください。</p>
+  <h3>3. 免責事項</h3>
+  <p>当社は、本サイトの情報の正確性・完全性に努めていますが、その内容を保証するものではありません。本サイトの情報を利用したことで生じた損害について、当社は責任を負いかねます。掲載内容は、予告なく変更・削除することがあります。</p>
+  <h3>4. 著作権</h3>
+  <p>本サイトの文章・構成などの著作権は、当社に帰属します。私的な利用の範囲を超えて、無断で複製・転載・改変することはご遠慮ください。引用される場合は、出典として本サイトの名称とURLを明記してください。</p>
+  <h3>5. リンクについて</h3>
+  <p>本サイトへのリンクは、原則として自由です。ただし、本サイトの内容を誤解させる方法や、公序良俗に反するサイトからのリンクはお断りします。本サイトから外部サイトへのリンク先の内容について、当社は責任を負いません。</p>
+  <h3>6. アクセス解析ツールについて</h3>
+  <p>本サイトでは、利用状況を把握してサイトの改善に役立てるため、Google LLCのアクセス解析ツール「Googleアナリティクス」を使っています。Googleアナリティクスは、Cookieを使って閲覧したページや検索した言葉などの情報を収集します。この情報は匿名で収集され、個人を特定するものではありません。</p>
+  <p>Cookieはブラウザの設定で無効にできます。Googleアナリティクスによる収集を止めたい場合は、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>をご利用ください。データの扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー</a>をご確認ください。</p>
+  <h3>7. 個人情報の取り扱い</h3>
+  <p>本サイトでは、お名前やメールアドレスなどの個人情報を入力していただくことはありません。当社の個人情報の取り扱いについては、<a href="${COMPANY.privacy}" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</p>
+  <h3>8. お問い合わせ</h3>
+  <p>本サイトに関するお問い合わせは、<a href="${COMPANY.contact}" target="_blank" rel="noopener">当社のお問い合わせページ</a>からお願いします。</p>
+  <h3>9. ポリシーの変更</h3>
+  <p>本ポリシーは、必要に応じて予告なく変更することがあります。変更後の内容は、本ページに掲載した時点から効力を生じます。</p>
+  <p class="ab-date">制定日：${POLICY_DATE}</p>
+ </div></section>`;
+}
 const route=()=>{
  const h=location.hash.slice(1);
  const m=h.match(/^([a-z0-9-]+?)-(case|how|check)$/);
@@ -2618,6 +2684,7 @@ const route=()=>{
  if(a)article(a);
  else if(h.startsWith('c-'))cat(h.slice(2));
  else if(h.startsWith('t-'))topicPage(decodeURIComponent(h.slice(2)));
+ else if(h==='about')about();
  else if(h.startsWith('q-')){const q=decodeURIComponent(h.slice(2));document.getElementById('q').value=q;search(q)}
  else home();
  window.scrollTo(0,0);
